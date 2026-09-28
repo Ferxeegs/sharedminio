@@ -9,6 +9,8 @@ SIPERBOOK_PRIVATE_BUCKET="siperbook-documents"
 SIPERBOOK_PUBLIC_BUCKET="siperbook-public-documents"
 SKP_PRIVATE_BUCKET="skp-documents"
 SKP_PUBLIC_BUCKET="skp-public-documents"
+PENERBITAN_PRIVATE_BUCKET="penerbitan-documents"
+PENERBITAN_PUBLIC_BUCKET="penerbitan-public-documents"
 
 require_env() {
   var_name="$1"
@@ -28,6 +30,8 @@ require_env SIPERBOOK_ACCESS_KEY
 require_env SIPERBOOK_SECRET_KEY
 require_env SKP_ACCESS_KEY
 require_env SKP_SECRET_KEY
+require_env PENERBITAN_ACCESS_KEY
+require_env PENERBITAN_SECRET_KEY
 
 echo "Waiting for MinIO at ${ENDPOINT} ..."
 i=0
@@ -105,6 +109,20 @@ create_app_user \
   "${SKP_SECRET_KEY}" \
   "skp-rw" \
   "/policies/skp-rw.json"
+
+echo "Creating penerbitan buckets ..."
+mc mb --ignore-existing "${ALIAS}/${PENERBITAN_PRIVATE_BUCKET}"
+mc mb --ignore-existing "${ALIAS}/${PENERBITAN_PUBLIC_BUCKET}"
+
+echo "Applying anonymous public-read on ${PENERBITAN_PUBLIC_BUCKET} ..."
+mc anonymous set download "${ALIAS}/${PENERBITAN_PUBLIC_BUCKET}" || true
+
+echo "Creating penerbitan application user ..."
+create_app_user \
+  "${PENERBITAN_ACCESS_KEY}" \
+  "${PENERBITAN_SECRET_KEY}" \
+  "penerbitan-rw" \
+  "/policies/penerbitan-rw.json"
 
 echo "Init complete."
 mc ls "${ALIAS}"

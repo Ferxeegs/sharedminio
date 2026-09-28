@@ -68,4 +68,17 @@ docker run --rm --network app-bridge \
     mc rm 'local/${SKP_BUCKET}/${OBJECT_KEY}'
   "
 
+echo "5) Upload / HEAD / delete with penerbitan credentials"
+PENERBITAN_BUCKET="penerbitan-documents"
+docker run --rm --network app-bridge \
+  --entrypoint /bin/sh \
+  -v "${TMP_FILE}:/tmp/smoke.txt:ro" \
+  quay.io/minio/mc:RELEASE.2025-04-16T18-13-26Z \
+  -c "
+    mc alias set local http://minio:9000 '${PENERBITAN_ACCESS_KEY}' '${PENERBITAN_SECRET_KEY}' &&
+    mc cp /tmp/smoke.txt 'local/${PENERBITAN_BUCKET}/${OBJECT_KEY}' &&
+    mc stat 'local/${PENERBITAN_BUCKET}/${OBJECT_KEY}' &&
+    mc rm 'local/${PENERBITAN_BUCKET}/${OBJECT_KEY}'
+  "
+
 echo "Smoke test passed."

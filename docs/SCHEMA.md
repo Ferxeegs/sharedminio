@@ -23,6 +23,13 @@ skp-documents                    # privat
 skp-public-documents             # publik (anonymous download)
 ```
 
+### penerbitan
+
+```text
+penerbitan-documents             # privat
+penerbitan-public-documents      # publik (anonymous download)
+```
+
 ## 2. Struktur Object Key
 
 Pola umum:
