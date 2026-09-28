@@ -81,4 +81,17 @@ docker run --rm --network app-bridge \
     mc rm 'local/${PENERBITAN_BUCKET}/${OBJECT_KEY}'
   "
 
+echo "6) Upload / HEAD / delete with zerolib credentials"
+ZEROLIB_BUCKET="zerolib-documents"
+docker run --rm --network app-bridge \
+  --entrypoint /bin/sh \
+  -v "${TMP_FILE}:/tmp/smoke.txt:ro" \
+  quay.io/minio/mc:RELEASE.2025-04-16T18-13-26Z \
+  -c "
+    mc alias set local http://minio:9000 '${ZEROLIB_ACCESS_KEY}' '${ZEROLIB_SECRET_KEY}' &&
+    mc cp /tmp/smoke.txt 'local/${ZEROLIB_BUCKET}/${OBJECT_KEY}' &&
+    mc stat 'local/${ZEROLIB_BUCKET}/${OBJECT_KEY}' &&
+    mc rm 'local/${ZEROLIB_BUCKET}/${OBJECT_KEY}'
+  "
+
 echo "Smoke test passed."

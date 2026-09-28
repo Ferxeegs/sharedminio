@@ -30,6 +30,13 @@ penerbitan-documents             # privat
 penerbitan-public-documents      # publik (anonymous download)
 ```
 
+### zerolib
+
+```text
+zerolib-documents                # privat
+zerolib-public-documents         # publik (anonymous download)
+```
+
 ## 2. Struktur Object Key
 
 Pola umum:

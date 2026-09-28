@@ -1,6 +1,6 @@
 # Shared MinIO
 
-Shared object storage berbasis MinIO untuk aplikasi **purchasing-go**, **siperbook**, **dpupk-skp**, dan **penerbitan**. Stack: Docker Compose, Prometheus, dan Grafana. Aplikasi mengakses S3 API MinIO secara langsung (tanpa Nginx).
+Shared object storage berbasis MinIO untuk aplikasi **purchasing-go**, **siperbook**, **dpupk-skp**, **penerbitan**, dan **zerolib**. Stack: Docker Compose, Prometheus, dan Grafana. Aplikasi mengakses S3 API MinIO secara langsung (tanpa Nginx).
 
 ## Struktur
 
@@ -71,6 +71,15 @@ Kredensial app: `SKP_ACCESS_KEY` / `SKP_SECRET_KEY`
 
 Kredensial app: `PENERBITAN_ACCESS_KEY` / `PENERBITAN_SECRET_KEY`
 
+### zerolib
+
+| Bucket | Akses |
+|---|---|
+| `zerolib-documents` | Privat (kredensial / presigned URL) |
+| `zerolib-public-documents` | Publik (anonymous download) |
+
+Kredensial app: `ZEROLIB_ACCESS_KEY` / `ZEROLIB_SECRET_KEY`
+
 Dari container di network `app-bridge`: `http://minio:9000`
 
 ## Dokumen
@@ -84,6 +93,7 @@ Dari container di network `app-bridge`: `http://minio:9000`
 - `docs/INTEGRATION-SIPERBOOK.md`
 - `docs/INTEGRATION-SKP.md`
 - `docs/INTEGRATION-PENERBITAN.md`
+- `docs/INTEGRATION-ZEROLIB.md`
 - `docs/MONITORING.md`
 - `docs/BACKUP-RESTORE.md`
 - `docs/RUNBOOK.md`
