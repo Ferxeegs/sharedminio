@@ -2,7 +2,7 @@
 
 ## 1. Ringkasan
 
-Shared MinIO adalah object storage S3-compatible single-node berbasis Docker Compose. Aplikasi **purchasing-go**, **siperbook**, **dpupk-skp**, **penerbitan**, dan **zerolib** mengakses API MinIO secara langsung. Prometheus dan Grafana menyediakan observability. Tidak ada Nginx di stack ini.
+Shared MinIO adalah object storage S3-compatible single-node berbasis Docker Compose. Aplikasi **purchasing-go**, **siperbook**, **dpupk-skp**, **penerbitan**, **zerolib**, dan **boardgame** mengakses API MinIO secara langsung. Prometheus dan Grafana menyediakan observability. Tidak ada Nginx di stack ini.
 
 ## 2. Context Diagram
 
@@ -13,16 +13,19 @@ flowchart LR
     U --> APP3[dpupk-skp]
     U --> APP4[penerbitan]
     U --> APP5[zerolib]
+    U --> APP6[boardgame]
     APP1 --> DB1[(Database)]
     APP2 --> DB2[(Database)]
     APP3 --> DB3[(Database)]
     APP4 --> DB4[(Database)]
     APP5 --> DB5[(Database)]
+    APP6 --> DB6[(Database)]
     APP1 -->|S3 API| MI[MinIO :9000]
     APP2 -->|S3 API| MI
     APP3 -->|S3 API| MI
     APP4 -->|S3 API| MI
     APP5 -->|S3 API| MI
+    APP6 -->|S3 API| MI
     MI --> DATA[/Persistent Storage/]
     MI --> PROM[Prometheus]
     PROM --> GRAF[Grafana]
@@ -35,7 +38,7 @@ Semua service berada di Docker network eksternal `app-bridge` (sama dengan proje
 
 | Port host | Service | Catatan |
 |---|---|---|
-| `MINIO_API_PORT` (default 9000) | S3 API | Dipakai purchasing-go, siperbook, dpupk-skp, penerbitan, zerolib |
+| `MINIO_API_PORT` (default 9000) | S3 API | Dipakai purchasing-go, siperbook, dpupk-skp, penerbitan, zerolib, boardgame |
 | `MINIO_CONSOLE_PORT` (default 9001) | Console | Admin / VPN only |
 | `GRAFANA_PORT` (default 3030) | Grafana | Monitoring UI |
 
@@ -57,6 +60,7 @@ Port MinIO tidak boleh diekspos ke internet publik tanpa kontrol akses.
 | dpupk-skp | `skp-documents` | `skp-public-documents` | `SKP_*` |
 | penerbitan | `penerbitan-documents` | `penerbitan-public-documents` | `PENERBITAN_*` |
 | zerolib | `zerolib-documents` | `zerolib-public-documents` | `ZEROLIB_*` |
+| boardgame | `boardgame-documents` | `boardgame-public-documents` | `BOARDGAME_*` |
 
 ## 6. Retention Monitoring
 

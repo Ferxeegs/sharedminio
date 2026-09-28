@@ -94,4 +94,17 @@ docker run --rm --network app-bridge \
     mc rm 'local/${ZEROLIB_BUCKET}/${OBJECT_KEY}'
   "
 
+echo "7) Upload / HEAD / delete with boardgame credentials"
+BOARDGAME_BUCKET="boardgame-documents"
+docker run --rm --network app-bridge \
+  --entrypoint /bin/sh \
+  -v "${TMP_FILE}:/tmp/smoke.txt:ro" \
+  quay.io/minio/mc:RELEASE.2025-04-16T18-13-26Z \
+  -c "
+    mc alias set local http://minio:9000 '${BOARDGAME_ACCESS_KEY}' '${BOARDGAME_SECRET_KEY}' &&
+    mc cp /tmp/smoke.txt 'local/${BOARDGAME_BUCKET}/${OBJECT_KEY}' &&
+    mc stat 'local/${BOARDGAME_BUCKET}/${OBJECT_KEY}' &&
+    mc rm 'local/${BOARDGAME_BUCKET}/${OBJECT_KEY}'
+  "
+
 echo "Smoke test passed."

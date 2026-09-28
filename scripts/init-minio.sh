@@ -13,6 +13,8 @@ PENERBITAN_PRIVATE_BUCKET="penerbitan-documents"
 PENERBITAN_PUBLIC_BUCKET="penerbitan-public-documents"
 ZEROLIB_PRIVATE_BUCKET="zerolib-documents"
 ZEROLIB_PUBLIC_BUCKET="zerolib-public-documents"
+BOARDGAME_PRIVATE_BUCKET="boardgame-documents"
+BOARDGAME_PUBLIC_BUCKET="boardgame-public-documents"
 
 require_env() {
   var_name="$1"
@@ -36,6 +38,8 @@ require_env PENERBITAN_ACCESS_KEY
 require_env PENERBITAN_SECRET_KEY
 require_env ZEROLIB_ACCESS_KEY
 require_env ZEROLIB_SECRET_KEY
+require_env BOARDGAME_ACCESS_KEY
+require_env BOARDGAME_SECRET_KEY
 
 echo "Waiting for MinIO at ${ENDPOINT} ..."
 i=0
@@ -141,6 +145,20 @@ create_app_user \
   "${ZEROLIB_SECRET_KEY}" \
   "zerolib-rw" \
   "/policies/zerolib-rw.json"
+
+echo "Creating boardgame buckets ..."
+mc mb --ignore-existing "${ALIAS}/${BOARDGAME_PRIVATE_BUCKET}"
+mc mb --ignore-existing "${ALIAS}/${BOARDGAME_PUBLIC_BUCKET}"
+
+echo "Applying anonymous public-read on ${BOARDGAME_PUBLIC_BUCKET} ..."
+mc anonymous set download "${ALIAS}/${BOARDGAME_PUBLIC_BUCKET}" || true
+
+echo "Creating boardgame application user ..."
+create_app_user \
+  "${BOARDGAME_ACCESS_KEY}" \
+  "${BOARDGAME_SECRET_KEY}" \
+  "boardgame-rw" \
+  "/policies/boardgame-rw.json"
 
 echo "Init complete."
 mc ls "${ALIAS}"

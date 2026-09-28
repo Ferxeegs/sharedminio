@@ -37,6 +37,13 @@ zerolib-documents                # privat
 zerolib-public-documents         # publik (anonymous download)
 ```
 
+### boardgame
+
+```text
+boardgame-documents              # privat
+boardgame-public-documents       # publik (anonymous download)
+```
+
 ## 2. Struktur Object Key
 
 Pola umum:
