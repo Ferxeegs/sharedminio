@@ -56,28 +56,26 @@ until mc alias set "${ALIAS}" "${ENDPOINT}" "${MINIO_ROOT_USER}" "${MINIO_ROOT_P
   sleep 2
 done
 
-ensure_policy() {
-  policy_name="$1"
-  policy_file="$2"
-  if mc admin policy info "${ALIAS}" "${policy_name}" >/dev/null 2>&1; then
-    mc admin policy remove "${ALIAS}" "${policy_name}" >/dev/null 2>&1 || true
-  fi
-  mc admin policy create "${ALIAS}" "${policy_name}" "${policy_file}"
-}
-
 create_app_user() {
   access_key="$1"
   secret_key="$2"
   policy_name="$3"
   policy_file="$4"
 
-  if mc admin user info "${ALIAS}" "${access_key}" >/dev/null 2>&1; then
-    mc admin user remove "${ALIAS}" "${access_key}"
-  fi
-
-  ensure_policy "${policy_name}" "${policy_file}"
+  # Both commands overwrite an existing entry, so nothing is removed first.
+  mc admin policy create "${ALIAS}" "${policy_name}" "${policy_file}"
   mc admin user add "${ALIAS}" "${access_key}" "${secret_key}"
-  mc admin policy attach "${ALIAS}" "${policy_name}" --user "${access_key}"
+
+  # Attach fails on re-run when the policy is already attached; that is fine.
+  if ! output=$(mc admin policy attach "${ALIAS}" "${policy_name}" --user "${access_key}" 2>&1); then
+    case "${output}" in
+      *"already in effect"*) ;;
+      *)
+        echo "${output}"
+        exit 1
+        ;;
+    esac
+  fi
 }
 
 echo "MinIO is ready. Creating purchasing-go buckets ..."
