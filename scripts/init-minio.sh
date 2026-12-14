@@ -15,6 +15,8 @@ ZEROLIB_PRIVATE_BUCKET="zerolib-documents"
 ZEROLIB_PUBLIC_BUCKET="zerolib-public-documents"
 BOARDGAME_PRIVATE_BUCKET="boardgame-documents"
 BOARDGAME_PUBLIC_BUCKET="boardgame-public-documents"
+DIPOCHECK_PRIVATE_BUCKET="dipocheck-documents"
+DIPOCHECK_PUBLIC_BUCKET="dipocheck-public-documents"
 
 require_env() {
   var_name="$1"
@@ -40,6 +42,8 @@ require_env ZEROLIB_ACCESS_KEY
 require_env ZEROLIB_SECRET_KEY
 require_env BOARDGAME_ACCESS_KEY
 require_env BOARDGAME_SECRET_KEY
+require_env DIPOCHECK_ACCESS_KEY
+require_env DIPOCHECK_SECRET_KEY
 
 echo "Waiting for MinIO at ${ENDPOINT} ..."
 i=0
@@ -159,6 +163,21 @@ create_app_user \
   "${BOARDGAME_SECRET_KEY}" \
   "boardgame-rw" \
   "/policies/boardgame-rw.json"
+
+echo "Creating dipocheck buckets ..."
+mc mb --ignore-existing "${ALIAS}/${DIPOCHECK_PRIVATE_BUCKET}"
+mc mb --ignore-existing "${ALIAS}/${DIPOCHECK_PUBLIC_BUCKET}"
+
+# Both stay private (medical records). The dipocheck backend streams files itself.
+mc anonymous set private "${ALIAS}/${DIPOCHECK_PRIVATE_BUCKET}"
+mc anonymous set private "${ALIAS}/${DIPOCHECK_PUBLIC_BUCKET}"
+
+echo "Creating dipocheck application user ..."
+create_app_user \
+  "${DIPOCHECK_ACCESS_KEY}" \
+  "${DIPOCHECK_SECRET_KEY}" \
+  "dipocheck-rw" \
+  "/policies/dipocheck-rw.json"
 
 echo "Init complete."
 mc ls "${ALIAS}"

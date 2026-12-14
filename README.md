@@ -1,6 +1,6 @@
 # Shared MinIO
 
-Shared object storage berbasis MinIO untuk aplikasi **purchasing-go**, **siperbook**, **dpupk-skp**, **penerbitan**, **zerolib**, dan **boardgame**. Stack: Docker Compose, Prometheus, dan Grafana. Aplikasi mengakses S3 API MinIO secara langsung (tanpa Nginx).
+Shared object storage berbasis MinIO untuk aplikasi **purchasing-go**, **siperbook**, **dpupk-skp**, **penerbitan**, **zerolib**, **boardgame**, dan **dipocheck**. Stack: Docker Compose, Prometheus, dan Grafana. Aplikasi mengakses S3 API MinIO secara langsung (tanpa Nginx).
 
 ## Struktur
 
@@ -89,6 +89,15 @@ Kredensial app: `ZEROLIB_ACCESS_KEY` / `ZEROLIB_SECRET_KEY`
 
 Kredensial app: `BOARDGAME_ACCESS_KEY` / `BOARDGAME_SECRET_KEY`
 
+### dipocheck
+
+| Bucket | Akses |
+|---|---|
+| `dipocheck-documents` | Privat |
+| `dipocheck-public-documents` | Privat (diunduh lewat API backend dipocheck) |
+
+Kredensial app: `DIPOCHECK_ACCESS_KEY` / `DIPOCHECK_SECRET_KEY`
+
 Dari container di network `app-bridge`: `http://minio:9000`
 
 ## Dokumen
@@ -104,6 +113,7 @@ Dari container di network `app-bridge`: `http://minio:9000`
 - `docs/INTEGRATION-PENERBITAN.md`
 - `docs/INTEGRATION-ZEROLIB.md`
 - `docs/INTEGRATION-BOARDGAME.md`
+- `docs/INTEGRATION-DIPOCHECK.md`
 - `docs/MONITORING.md`
 - `docs/BACKUP-RESTORE.md`
 - `docs/RUNBOOK.md`
