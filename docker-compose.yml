@@ -36,7 +36,8 @@ services:
     env_file:
       - .env
     environment:
-      MINIO_ENDPOINT: http://minio:9000
+      # Container name, not the "minio" alias: app-bridge is shared with other projects.
+      MINIO_ENDPOINT: http://sharedminio-minio:9000
     volumes:
       - ./scripts:/scripts:ro
       - ./policies:/policies:ro

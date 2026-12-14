@@ -8,6 +8,6 @@ scrape_configs:
     scheme: http
     static_configs:
       - targets:
-          - minio:9000
+          - sharedminio-minio:9000
         labels:
           service: sharedminio
